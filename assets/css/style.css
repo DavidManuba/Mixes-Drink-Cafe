@@ -1,0 +1,213 @@
+/* --- Global Configuration Variable Layouts --- */
+:root {
+    --bg-coffee-cards: #f3eee6;
+    --text-dark: #1c1917;
+    --text-muted: #57534e;
+    --gold-accent: #b49a78;
+}
+
+/* --- Base Rules --- */
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+h1, h2, h3, h4, .font-serif { 
+    font-family: 'Playfair Display', serif !important; 
+}
+
+/* --- Hero Background Layer --- */
+.hero-bg {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('../image/header-bg.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- Menu Block Structures --- */
+.menu-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 4rem auto 0 auto;
+    text-align: center;
+}
+
+.menu-sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.coffee-bean-icon {
+    width: 14px;
+    height: 14px;
+    background-color: var(--gold-accent);
+    border-radius: 50%;
+    transform: rotate(45deg);
+    opacity: 0.8;
+}
+
+.sub-header-text {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.menu-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    margin-bottom: 4rem;
+}
+
+/* Responsive Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .menu-title {
+        font-size: 3rem;
+    }
+}
+
+/* --- Cards & Offset Border Framework --- */
+.menu-card-wrapper {
+    position: relative;
+}
+
+.card-offset-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--gold-accent);
+    transform: translate(10px, 10px);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.menu-card {
+    position: relative;
+    background-color: var(--bg-coffee-cards);
+    border: 1px solid var(--gold-accent);
+    padding: 3.5rem 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-card-wrapper:hover .menu-card {
+    transform: translate(-2px, -2px);
+}
+
+.card-icon {
+    color: var(--gold-accent);
+    margin-bottom: 1.5rem;
+}
+
+.card-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.card-description {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 290px;
+}
+
+/* --- Product Grid Utilities --- */
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1px;
+    background: transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Replicating the highlighted solid border from the image on hover or when designated active */
+.product-card.active,
+.product-card:hover {
+    outline: 1.5px solid #1c1917;
+    outline-offset: 8px;
+}
+
+.product-img-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #ede6df; /* Soft warm-grey image box background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.product-name {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1c1917;
+    margin-bottom: 0.25rem;
+    text-transform: none;
+}
+
+.product-price {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1c1917;
+    margin-bottom: 0.75rem;
+}
+
+.add-to-cart-btn {
+    background-color: #f6c445; /* Soft yellow fill button */
+    color: #1c1917;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #e2b134;
+}
+
+/* Custom Sale Tag Badge component */
+.sale-badge {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background-color: #5c3e35; /* Earthy brown brown badge background color */
+    color: #ffffff;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    z-index: 10;
+}

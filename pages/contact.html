@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Drink & Mixes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../assets/styles.css" rel="stylesheet">
+</head>
+<body class="bg-[url('../assets/image/header-bg.jpg')] bg-cover bg-center bg-fixed text-stone-800 antialiased min-h-screen flex flex-col justify-between">    <nav class="absolute top-0 left-0 w-full z-10 pt-6 bg-stone-900/80 backdrop-blur-md md:bg-transparent pb-6 md:pb-0">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+            <a href="#" onclick="switchView('home')" class="flex items-center space-x-2">
+                <img src="../assets/icons/latte-art.png" alt="Coffee Cup Icon" class="w-8 h-8">
+                <span class="font-serif font-bold text-xl text-[#fff2da] tracking-wide">Drink & Mixes</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <a href="../index.html" class="text-sm font-medium text-white/90 hover:text-white transition">Home</a>
+                <a href="../pages/menu.html" class="text-sm font-medium text-white/90 hover:text-white transition">Drinks & Mixes</a>
+                <a href="../pages/game.html" class="text-sm font-medium text-white/90 hover:text-white transition">Game</a>
+                <a href="../pages/about.html" class="text-sm font-medium text-white/90 hover:text-white transition">About</a>
+                <a href="../pages/contact.html" class="text-sm font-medium text-white transition underline decoration-[#a37437] underline-offset-4">Contact</a>
+            </div>
+            
+            <button onclick="toggleCart(true)" class="relative bg-[#a37437] text-[#fff2da] px-4 py-2 rounded-lg font-medium text-sm flex items-center gap-2 hover:bg-[#a37437]/90 transition shadow">
+                <div class="flex items-center gap-2">
+                    <span><img src="../assets/icons/shopping-cart.png" alt="Cart Icon" class="w-5 h-5"></span>
+                    <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider text-[#fff2da]">Your Cart</span>
+                    <span id="nav-cart-count" class="bg-[#fdf8ed] text-[#a37437] text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center transition-all scale-0">0</span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <div class="w-full flex-grow bg-stone-950/40 backdrop-blur-[2px] pt-32 pb-16 px-6">
+        <main class="max-w-7xl mx-auto w-full">
+            
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#fff2da]">Get In Touch</h2>
+                <p class="text-stone-200 mt-2">Have a question or feedback? We'd love to hear from you</p>
+                <div class="w-12 h-1 bg-[#a37437] mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <form class="lg:col-span-7 bg-white/95 rounded-3xl p-6 md:p-8 shadow-xl border border-[#a37437]/10 space-y-5" onsubmit="event.preventDefault();">
+                    <h3 class="font-serif font-bold text-xl text-stone-900 mb-2">Send Us a Message</h3>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Full Name *</label>
+                        <input type="text" placeholder="John Doe" required
+                               class="w-full bg-[#fdf8ed]/50 border border-[#a37437]/20 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#a37437] focus:ring-1 focus:ring-[#a37437] transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Email *</label>
+                        <input type="email" placeholder="john@example.com" required
+                               class="w-full bg-[#fdf8ed]/50 border border-[#a37437]/20 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#a37437] focus:ring-1 focus:ring-[#a37437] transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Phone (Optional)</label>
+                        <input type="tel" placeholder="(206) 555-0123"
+                               class="w-full bg-[#fdf8ed]/50 border border-[#a37437]/20 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#a37437] focus:ring-1 focus:ring-[#a37437] transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Subject *</label>
+                        <input type="text" placeholder="General Inquiry" required
+                               class="w-full bg-[#fdf8ed]/50 border border-[#a37437]/20 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#a37437] focus:ring-1 focus:ring-[#a37437] transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Message *</label>
+                        <textarea rows="5" placeholder="Tell us what's on your mind..." required
+                                  class="w-full bg-[#fdf8ed]/50 border border-[#a37437]/20 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#a37437] focus:ring-1 focus:ring-[#a37437] transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#a37437] hover:bg-[#a37437]/90 text-[#fdf8ed] font-semibold py-3.5 rounded-xl transition shadow shadow-md mt-2">
+                        Send Message
+                    </button>
+                </form>
+
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <div class="bg-white/95 rounded-3xl p-6 md:p-8 shadow-xl border border-[#a37437]/10 space-y-6">
+                        <h3 class="font-serif font-bold text-xl text-stone-900 mb-2">Contact Information</h3>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="p-2.5 bg-[#a37437] text-[#fff2da] rounded-xl text-sm shrink-0">
+                                <img src="../assets/icons/mail.png" alt="Email Icon" class="w-4 h-4">
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wide">Email</h4>
+                                <p class="text-sm text-stone-800 font-medium mt-0.5">hello@roastroomcoffee.com</p>
+                                <p class="text-sm text-stone-500">support@roastroomcoffee.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-2.5 bg-[#a37437] text-[#fff2da] rounded-xl text-sm shrink-0">
+                                <img src="../assets/icons/phone-call.png" alt="Phone Icon" class="w-4 h-4">
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wide">Phone</h4>
+                                <p class="text-sm text-stone-800 font-medium mt-0.5">Main: (206) 555-0123</p>
+                                <p class="text-sm text-stone-500">Catering: (206) 555-0125</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-2.5 bg-[#a37437] text-[#fff2da] rounded-xl text-sm shrink-0">
+                                <img src="../assets/icons/location.png" alt="Address Icon" class="w-4 h-4">
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wide">Address</h4>
+                                <p class="text-sm text-stone-800 font-medium mt-0.5">125 Main Street, Suite 100</p>
+                                <p class="text-sm text-stone-500">Seattle, WA 98101</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-2.5 bg-[#a37437] text-[#fff2da] rounded-xl text-sm shrink-0">
+                                <img src="../assets/icons/wall-clock.png" alt="Clock Icon" class="w-4 h-4">
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wide">Business Hours</h4>
+                                <p class="text-sm text-stone-800 font-medium mt-0.5">Mon-Fri: 6:00 AM - 8:00 PM</p>
+                                <p class="text-sm text-stone-800 font-medium">Sat-Sun: 7:00 AM - 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#a37437]/95 rounded-3xl p-6 md:p-8 shadow-xl border border-[#a37437]/20 text-[#fdf8ed]">
+                        <h3 class="font-serif font-bold text-xl mb-2">Join Our Newsletter</h3>
+                        <p class="text-xs text-[#fdf8ed]/80 leading-relaxed mb-6">
+                            Get exclusive offers, new menu updates, and coffee tips delivered straight to your inbox.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="email" placeholder="Your email" required
+                                class="w-full bg-black/25 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/50 focus:outline-none focus:border-white transition">
+                            <button class="bg-[#fdf8ed] hover:bg-[#fff2da] text-[#a37437] font-bold text-xs px-6 py-3 rounded-xl transition shrink-0 uppercase tracking-wider shadow">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="cart-overlay" class="fixed inset-0 z-50 invisible transition-all duration-300">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="cart-sidebar">
+            <div class="p-6 border-b border-stone-100 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl"><img src="../assets/icons/cart.png" alt="Cart Icon" class="w-6 h-6"></span>
+                    <h3 class="font-serif font-bold text-xl text-stone-900">Your Order</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="text-stone-400 hover:text-stone-900 text-xl cursor-pointer">✕</button>
+            </div>
+
+            <div id="cart-items-list" class="p-6 overflow-y-auto flex-1 space-y-4">
+                <p id="cart-empty-msg" class="text-stone-500 text-sm text-center py-12">Your cart is currently empty.</p>
+            </div>
+
+            <div class="p-6 border-t border-stone-100 bg-[#fdf8ed]/40 space-y-4">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-stone-600 font-medium">Subtotal</span>
+                    <span id="cart-subtotal" class="font-serif font-bold text-xl text-stone-900">$0.00</span>
+                </div>
+                <button onclick="openPayment()" class="w-full bg-[#a37437] hover:bg-[#a37437]/90 text-[#fdf8ed] font-semibold py-3.5 rounded-xl transition shadow text-center text-sm tracking-wide uppercase">
+                     Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+<div id="payment-overlay" class="fixed inset-0 z-[60] invisible transition-all duration-300">
+        <div onclick="togglePayment(false)" class="absolute inset-0 bg-black/50"></div>
+
+        <div id="payment-sidebar" class="absolute left-0 top-0 bottom-0 w-full max-w-lg bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 overflow-y-auto">
+            <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+                <h2 class="font-serif text-2xl font-bold text-stone-900">Checkout Payment</h2>
+                <button onclick="togglePayment(false)" class="text-2xl text-stone-500 hover:text-black">✕</button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-stone-900">Your Order</h3>
+                    <div id="payment-cart-items" class="space-y-3"></div>
+                </div>
+
+                
+                <div class="bg-[#fff2da] p-4 rounded-xl border border-[#a37437]/20">
+                    <h3 class="font-semibold text-[#a37437] uppercase tracking-wide text-sm">Order Type</h3>
+                    <p class="mt-2 text-stone-700 font-medium">Take Out Only</p>
+                </div>
+
+               
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Buyer Location</label>
+                    <textarea id="buyer-location" class="w-full border border-stone-300 rounded-xl p-3 outline-none focus:border-[#a37437]" rows="3" placeholder="Enter your complete address"></textarea>
+                </div>
+
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-3">Payment Method</label>
+                    <div class="flex gap-4">
+                        <button onclick="selectPayment('COD')" id="cod-btn" class="payment-btn flex-1 bg-[#a37437] text-white py-3 rounded-xl font-semibold">Cash on Delivery</button>
+                        <button onclick="selectPayment('CARD')" id="card-btn" class="payment-btn flex-1 border border-stone-300 py-3 rounded-xl font-semibold">Card</button>
+                    </div>
+                </div>
+
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Amount Paid</label>
+                    <input type="number" id="payment-amount" placeholder="Enter amount" oninput="calculateChange()" class="w-full border border-stone-300 rounded-xl p-3 outline-none focus:border-[#a37437]">
+                </div>
+
+               
+                <div class="bg-stone-100 rounded-2xl p-5 space-y-3">
+                    <div class="flex justify-between">
+                        <span class="font-medium text-stone-700">Total</span>
+                        <span id="payment-total" class="font-bold text-xl text-[#a37437]">$0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-medium text-stone-700">Change</span>
+                        <span id="payment-change" class="font-bold text-xl text-green-600">$0.00</span>
+                    </div>
+                </div>
+
+                
+                <button onclick="completeOrder()" class="w-full bg-[#a37437] hover:bg-[#8a602b] text-white py-4 rounded-xl font-bold uppercase tracking-wide transition">Complete Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="thankyou-popup" class="fixed inset-0 z-[70] invisible flex items-center justify-center bg-black/50">
+        <div class="bg-white rounded-3xl p-10 text-center max-w-sm mx-4 animate-bounce">
+            <div class="text-6xl mb-4">
+                <img src="../assets/icons/deliveryman.png" alt="Delivery Icon" class="w-16 h-16 mx-auto">
+            </div>
+            <h2 class="font-serif text-3xl font-bold text-[#a37437] mb-3">Thank You!</h2>
+            <p class="text-stone-600 leading-relaxed">Thank you for buying from Drink & Mixes. Your order is now being prepared!</p>
+            <button onclick="closeThankYou()" class="mt-6 bg-[#a37437] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#8a602b] transition">Close</button>
+        </div>
+    </div>
+
+
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/payment.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

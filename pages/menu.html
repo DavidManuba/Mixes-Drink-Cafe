@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu & About - Drink & Mixes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-[#f3eee6] text-gray-900 antialiased min-h-screen flex flex-col justify-between">
+
+    <nav class="absolute top-0 left-0 w-full z-10 pt-6">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+            <a href="#" onclick="switchView('home')" class="flex items-center space-x-2">
+                <img src="../assets/icons/latte-art.png" alt="Coffee Cup Icon" class="w-8 h-8">
+                <span class="font-serif font-bold text-xl text-[#fff2da] tracking-wide">Drink & Mixes</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <a href="../index.html" class="text-sm font-medium text-white/90 hover:text-white transition">Home</a>
+                <a href="../pages/menu.html" class="text-sm font-medium text-white/90 hover:text-white transition">Drinks & Mixes</a>
+                <a href="../pages/game.html" class="text-sm font-medium text-white/90 hover:text-white transition">Game</a>
+                <a href="../pages/about.html" class="text-sm font-medium text-white/90 hover:text-white transition">About</a>
+                <a href="../pages/contact.html" class="text-sm font-medium text-white/90 hover:text-white transition">Contact</a>
+            </div>
+            
+            <button onclick="toggleCart(true)" class="relative bg-[#a37437] text-[#fff2da] px-4 py-2 rounded-lg font-medium text-sm flex items-center gap-2 hover:bg-[#a37437]/90 transition shadow">
+                <div class="flex items-center gap-2">
+                    <span><img src="../assets/icons/shopping-cart.png" alt="Cart Icon" class="w-5 h-5"></span>
+                    <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider text-[#fff2da]">Your Cart</span>
+                    <span id="nav-cart-count" class="bg-[#fdf8ed] text-[#a37437] text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center transition-all scale-0">0</span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <header class="relative h-[60vh] hero-bg">
+        <div class="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-center px-6">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <div class="w-3 h-3 rounded-full bg-[#b49a78] transform rotate-45"></div>
+                <span class="text-xs uppercase tracking-widest text-[#b49a78] font-semibold font-sans">Our Story</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold font-serif text-white uppercase tracking-wide">About Our Café</h1>
+        </div>
+    </header>
+
+    <section class="bg-white py-20 px-8 md:px-24">
+        <main class="menu-container">
+            <div class="menu-sub-header">
+                <span class="sub-header-text">Available Foods</span>
+            </div>
+
+            <h2 class="menu-title">Type of Coffee's</h2>
+
+            <div class="menu-grid">
+                <div class="menu-card-wrapper">
+                    <div class="card-offset-border"></div>
+                    <div class="menu-card">
+                        <div class="card-icon">
+                            <img src="../assets/icons/coffee-beans.png" alt="Coffee Beans Icon" class="w-15 h-15">
+                        </div>
+                        <h3 class="card-heading">Coffee Asia</h3>
+                        <p class="card-description">
+                            Welcome to our warm café retreat, where each brew is made with love.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="menu-card-wrapper">
+                    <div class="card-offset-border"></div>
+                    <div class="menu-card">
+                        <div class="card-icon">
+                            <img src="../assets/icons/coffee-machine.png" alt="Coffee Machine Icon" class="w-15 h-15">
+                        </div>
+                        <h3 class="card-heading">Heavenly Taste</h3>
+                        <p class="card-description">
+                            Step into our cozy coffee haven, where every cup is crafted with care.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="menu-card-wrapper">
+                    <div class="card-offset-border"></div>
+                    <div class="menu-card">
+                        <div class="card-icon">
+                            <img src="../assets/icons/breads.png" alt="Breads Icon" class="w-15 h-15">
+                        </div>
+                        <h3 class="card-heading">Bakery Items</h3>
+                        <p class="card-description">
+                            Enter our inviting coffee corner, where every sip is poured with passion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <main class="max-w-7xl mx-auto w-full px-4 md:px-6 pb-24 pt-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <div class="lg:col-span-7 space-y-8">
+                
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 bg-[#fff2da] text-[#a37437] rounded-xl">
+                            <img src="../assets/icons/coffee-cup.png" alt="Hot Coffee Icon" class="w-6 h-6">
+                        </span>
+                        <h2 class="font-serif font-bold text-xl text-stone-900">Hot Coffee</h2>
+                    </div>
+
+                        <div onclick="showItem('Classic Cappuccino', 'The perfect balance of espresso, steamed milk, and velvety foam. Our cappuccinos are crafted following traditional Italian methods.', 4.95, '../assets/image/img5.jpg', ['Equal parts espresso, milk, and foam', 'Traditional Italian preparation', 'Microfoam texture perfection'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Classic Cappuccino</h3>
+                                <p class="text-xs text-stone-500">Traditional Italian method</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$4.95</span>
+                        </div>
+
+                    <div class="divide-y divide-stone-100">
+                        <div onclick="showItem('Espresso', 'Single or double shot of pure, intense coffee bliss with a rich layer of crema.', 3.50, '../assets/image/espresso.jpg', ['Pure extraction', 'Rich aroma', 'Bold profile'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Espresso</h3>
+                                <p class="text-xs text-stone-500">Single or double shot</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$3.50</span>
+                        </div>
+
+                        <div onclick="showItem('Americano', 'Rich espresso combined with hot water to create a smooth, clean cup of coffee.', 4.25, '../assets/image/americano.jpg', ['Espresso with hot water', 'Smooth strength'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Americano</h3>
+                                <p class="text-xs text-stone-500">Espresso with hot water</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$4.25</span>
+                        </div>
+
+                        <div onclick="showItem('Latte', 'Creamy espresso balanced beautifully with smooth steamed milk and a light layer of foam.', 5.25, '../assets/image/latte.jpg', ['Espresso base', 'Steamed milk luxury'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Latte</h3>
+                                <p class="text-xs text-stone-500">Espresso with steamed milk</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$5.25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 bg-[#fff2da] text-[#a37437] rounded-xl">
+                            <img src="../assets/icons/iced-coffee.png" alt="Ice Icon" class="w-6 h-6">
+                        </span>
+                        <h2 class="font-serif font-bold text-xl text-stone-900">Iced Coffee</h2>
+                    </div>
+                    <div class="divide-y divide-stone-100">
+                        <div onclick="showItem('Iced Americano', 'Chilled espresso poured over fresh ice water for a bold and refreshing pick-me-up.', 4.50, '../assets/image/ice-americano.jpg', ['Espresso over ice', 'Crisp and refreshing'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Iced Americano</h3>
+                                <p class="text-xs text-stone-500">Espresso over ice</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$4.50</span>
+                        </div>
+
+                        <div onclick="showItem('Iced Latte', 'Rich espresso combined with chilled milk and served over ice cubes.', 5.50, '../assets/image/ice-latte.jpg', ['Espresso with cold milk', 'Creamy refreshment'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Iced Latte</h3>
+                                <p class="text-xs text-stone-500">Espresso with cold milk</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$5.50</span>
+                        </div>
+
+                        <div onclick="showItem('Cold Brew', 'Slow cold-drip infusion steeped meticulously across 16 hours for an incredibly smooth taste.', 5.75, '../assets/image/cold-brew.jpg', ['16-hour steeped coffee', 'Low acidity', 'Naturally sweet profile'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Cold Brew</h3>
+                                <p class="text-xs text-stone-500">16-hour steeped coffee</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$5.75</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/60">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 bg-[#fff2da] text-[#a37437] rounded-xl">
+                            <img src="../assets/icons/croissant.png" alt="Croissant Icon" class="w-6 h-6">
+                        </span>
+                        <h2 class="font-serif font-bold text-xl text-stone-900">Pastries & More</h2>
+                    </div>
+                    <div class="divide-y divide-stone-100">
+                        <div onclick="showItem('Butter Croissant', 'Laminated pastry architecture using pure grass-fed butter slabs. Flaky, shatteringly crisp crust detailing an airy honeycombed warm core.', 4.50, '../assets/image/crossiants.jpg', ['Freshly baked daily', '100% French Butter'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Butter Croissant</h3>
+                                <p class="text-xs text-stone-500">Fresh baked daily</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$4.50</span>
+                        </div>
+
+                        <div onclick="showItem('Sourdough', 'An ultra-caramelized, blistered mahogany crust that shatters under pressure, revealing an elastic, custardy interior.', 5.50, '../assets/image/sourdough.jpg', ['Freshly baked daily', 'Naturally leavened'])" 
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Sourdough</h3>
+                                <p class="text-xs text-stone-500">Fresh baked daily</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$5.50</span>
+                        </div>
+
+                        <div onclick="showItem('Brownie', 'A paper-thin, glossy obsidian crust fractures instantly into a dense, intensely fudgy foundation.', 3.50, '../assets/image/brownies.jpg', ['Premium Dark Chocolate', 'Served warm'])"
+                            class="flex justify-between items-start py-3.5 cursor-pointer group hover:bg-[#fff2da]/30 px-2 rounded-lg transition">
+                            <div>
+                                <h3 class="font-semibold text-stone-900 group-hover:text-[#a37437] transition">Brownie</h3>
+                                <p class="text-xs text-stone-500">Fresh baked daily</p>
+                            </div>
+                            <span class="font-bold text-stone-800">$3.50</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+    <div class="bg-white rounded-3xl p-6 shadow-md border border-[#a37437]/10 flex flex-col justify-between min-h-[500px]">
+        <div>
+            <div class="w-full h-56 bg-[#fff2da] rounded-2xl overflow-hidden mb-6 relative border border-stone-100">
+                <img id="showcase-img" src="../assets/image/cappuccino.jpg" alt="Showcase Preview" class="w-full h-full object-cover transition-all duration-300">
+            </div>
+
+            <h2 id="showcase-title" class="font-serif font-bold text-2xl text-stone-900 mb-2">Classic Cappuccino</h2>
+            <p id="showcase-desc" class="text-sm text-stone-600 leading-relaxed mb-6">
+                The perfect balance of espresso, steamed milk, and velvety foam. Our cappuccinos are crafted following traditional Italian methods for an authentic coffee experience.
+            </p>
+
+            <div id="showcase-tags" class="space-y-2 mb-8">
+                <div class="flex items-center gap-2 text-xs text-stone-700">
+                    <span class="text-[#a37437]"><img src="../assets/icons/star.png" alt="Star Icon" class="w-4 h-4"></span> Equal parts espresso, milk, and foam
+                </div>
+                <div class="flex items-center gap-2 text-xs text-stone-700">
+                    <span class="text-[#a37437]"><img src="../assets/icons/star.png" alt="Star Icon" class="w-4 h-4"></span> Traditional Italian preparation
+                </div>
+                <div class="flex items-center gap-2 text-xs text-stone-700">
+                    <span class="text-[#a37437]"><img src="../assets/icons/star.png" alt="Star Icon" class="w-4 h-4"></span> Microfoam texture perfection
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-stone-100 mt-auto gap-3">
+            <div>
+                <span id="showcase-price" class="font-serif font-bold text-3xl text-[#a37437]">$4.95</span>
+                <span class="text-xs text-stone-400 block">/ Standard Serving</span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button onclick="toggleCart(true)" class="relative bg-stone-100 border border-stone-200 text-stone-800 p-3 rounded-xl transition shadow-sm hover:bg-stone-200 cursor-pointer flex items-center justify-center" title="Open Cart">
+                    <img src="../assets/icons/shopping-cart.png" alt="Cart Icon" class="w-5 h-5 filter brightness-50">
+                    <span id="nav-cart-count" class="absolute -top-1.5 -right-1.5 bg-[#a37437] text-[#fff2da] text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center transition-all scale-0 border-2 border-white">0</span>
+                </button>
+
+                <button onclick="addActiveItemToCart()" class="bg-[#a37437] hover:bg-[#a37437]/90 text-[#fdf8ed] font-semibold py-3 px-6 rounded-xl transition shadow-lg cursor-pointer text-sm whitespace-nowrap">
+                    Add to Order
+                </button>
+            </div>
+        </div>
+        
+    </div>
+</div>
+    </div>
+</div>
+        </div>
+    </main>
+
+    <div id="cart-overlay" class="fixed inset-0 z-50 invisible transition-all duration-300">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="cart-sidebar">
+            <div class="p-6 border-b border-stone-100 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl"><img src="../assets/icons/cart.png" alt="Cart Icon" class="w-6 h-6"></span>
+                    <h3 class="font-serif font-bold text-xl text-stone-900">Your Order</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="text-stone-400 hover:text-stone-900 text-xl cursor-pointer">✕</button>
+            </div>
+
+            <div id="cart-items-list" class="p-6 overflow-y-auto flex-1 space-y-4">
+                <p id="cart-empty-msg" class="text-stone-500 text-sm text-center py-12">Your cart is currently empty.</p>
+            </div>
+
+            <div class="p-6 border-t border-stone-100 bg-[#fdf8ed]/40 space-y-4">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-stone-600 font-medium">Subtotal</span>
+                    <span id="cart-subtotal" class="font-serif font-bold text-xl text-stone-900">$0.00</span>
+                </div>
+                <button onclick="openPayment()" class="w-full bg-[#a37437] hover:bg-[#a37437]/90 text-[#fdf8ed] font-semibold py-3.5 rounded-xl transition shadow text-center text-sm tracking-wide uppercase">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#110f0e] text-white py-20 px-6 lg:px-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="w-full text-center mb-16 select-none">
+                <h2 class="text-[14vw] md:text-[8rem] font-black tracking-tighter text-[#b49a78] leading-none uppercase font-sans opacity-90">
+                    Drink & Mixes
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-8 relative">
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-xl font-bold uppercase tracking-wider text-white mb-2 font-serif">We Are Here</h4>
+                        <div class="w-12 h-[1px] bg-[#b49a78]"></div>
+                    </div>
+                    <div class="space-y-4 text-sm tracking-wide">
+                        <div>
+                            <span class="block font-bold text-xs uppercase text-gray-400 mb-1">Location:</span>
+                            <p class="text-gray-300 leading-relaxed max-w-xs">
+                                Address: 6738 Washington Ave.<br>Manchester, Kentucky 748933, USA
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6 md:border-x md:border-stone-800 md:px-8 flex flex-col justify-between items-center text-center">
+                    <div class="w-full">
+                        <h4 class="text-xl font-bold uppercase tracking-wider text-white mb-2 font-serif">About Us</h4>
+                        <div class="w-12 h-[1px] bg-[#b49a78] mx-auto"></div>
+                        <p class="text-sm text-gray-300 leading-relaxed max-w-sm mx-auto mt-6">
+                            Join us for weekly live music nights, poetry readings, and special tasting events. Because coffee is best enjoyed with good company.
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-6 md:pl-8 text-left md:text-right flex flex-col items-start md:items-end">
+                    <div class="w-full">
+                        <h4 class="text-xl font-bold uppercase tracking-wider text-white mb-2 font-serif">Opening Time</h4>
+                        <div class="w-12 h-[1px] bg-[#b49a78] ml-0 md:ml-auto"></div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-300 tracking-wide w-full">
+                        <li class="flex justify-between md:justify-end md:gap-4">
+                            <span class="text-gray-400 md:order-1">Monday - Friday :</span> <span class="md:order-2">9:00 am - 11:00 pm</span>
+                        </li>
+                        <li class="flex justify-between md:justify-end md:gap-4">
+                            <span class="text-gray-400 md:order-1">Saturday :</span> <span class="md:order-2">10:00 am - 11:00 pm</span>
+                        </li>
+                        <li class="flex justify-between md:justify-end md:gap-4">
+                            <span class="text-gray-400 md:order-1">Sunday :</span> <span class="md:order-2">5:00 pm - 11:00 pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-[11px] text-stone-600 mt-20 pt-8 border-t border-stone-900 tracking-wider">
+                <p>&copy; Be my guest in Humble Coffee Shop Drink & Mixes. Powered and secured by Manuba</p>
+            </div>
+        </div>
+    </footer>
+
+ <div id="payment-overlay" class="fixed inset-0 z-[60] invisible transition-all duration-300">
+        <div onclick="togglePayment(false)" class="absolute inset-0 bg-black/50"></div>
+
+        <div id="payment-sidebar" class="absolute left-0 top-0 bottom-0 w-full max-w-lg bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 overflow-y-auto">
+            <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+                <h2 class="font-serif text-2xl font-bold text-stone-900">Checkout Payment</h2>
+                <button onclick="togglePayment(false)" class="text-2xl text-stone-500 hover:text-black cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-stone-900">Your Order</h3>
+                    <div id="payment-cart-items" class="space-y-3 bg-stone-50 p-4 rounded-xl border border-stone-100">
+                        </div>
+                </div>
+
+                <div class="bg-[#fff2da] p-4 rounded-xl border border-[#a37437]/20">
+                    <h3 class="font-semibold text-[#a37437] uppercase tracking-wide text-sm">Order Type</h3>
+                    <p class="mt-2 text-stone-700 font-medium">Take Out Only</p>
+                </div>
+
+                <div>
+                    <label for="buyer-location" class="block text-sm font-semibold mb-2">Buyer Location *</label>
+                    <textarea id="buyer-location" class="w-full border border-stone-300 rounded-xl p-3 outline-none focus:border-[#a37437] resize-none" rows="3" placeholder="Enter your complete address"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-3">Payment Method</label>
+                    <div class="flex gap-4">
+                        <button onclick="selectPayment('COD')" id="cod-btn" class="payment-btn flex-1 bg-[#a37437] text-white py-3 rounded-xl font-semibold cursor-pointer">Cash on Delivery</button>
+                        <button onclick="selectPayment('CARD')" id="card-btn" class="payment-btn flex-1 border border-stone-300 text-stone-700 py-3 rounded-xl font-semibold cursor-pointer">Card</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="payment-amount" class="block text-sm font-semibold mb-2">Amount Paid *</label>
+                    <input type="number" step="0.01" min="0" id="payment-amount" placeholder="Enter amount" oninput="calculateChange()" class="w-full border border-stone-300 rounded-xl p-3 outline-none focus:border-[#a37437] font-semibold text-lg">
+                </div>
+
+                <div class="bg-stone-50 rounded-2xl p-5 space-y-3 border border-stone-100">
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium text-stone-600">Total Bill</span>
+                        <span id="payment-total" class="font-serif font-bold text-2xl text-[#a37437]">$0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-stone-200/60">
+                        <span class="font-medium text-stone-600">Change Due</span>
+                        <span id="payment-change" class="font-bold text-xl text-stone-400">$0.00</span>
+                    </div>
+                </div>
+
+                <button onclick="completeOrder()" class="w-full bg-[#a37437] hover:bg-[#8a602b] text-white py-4 rounded-xl font-bold uppercase tracking-wide transition shadow-md cursor-pointer">Complete Payment</button>
+            </div>
+        </div>
+    </div>
+    <!-- THANK YOU POPUP -->
+    <div id="thankyou-popup" class="fixed inset-0 z-[70] invisible flex items-center justify-center bg-black/50">
+        <div class="bg-white rounded-3xl p-10 text-center max-w-sm mx-4 animate-bounce">
+            <div class="text-6xl mb-4">
+                <img src="../assets/icons/deliveryman.png" alt="Delivery Icon" class="w-16 h-16 mx-auto">
+            </div>
+            <h2 class="font-serif text-3xl font-bold text-[#a37437] mb-3">Thank You!</h2>
+            <p class="text-stone-600 leading-relaxed">Thank you for buying from Drink & Mixes. Your order is now being prepared!</p>
+            <button onclick="closeThankYou()" class="mt-6 bg-[#a37437] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#8a602b] transition">Close</button>
+        </div>
+    </div>
+
+    <!-- MODULAR SCRIPTS -->
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/payment.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
